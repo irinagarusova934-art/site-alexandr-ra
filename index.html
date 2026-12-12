@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Александр Ра — Психолог, коуч, бизнес-тренер и трабл-шутер | Система «РаДар»</title>
+  <meta name="description"
+    content="Индивидуальные и групповые консультации, трабл-шутинг, авторская система «РаДар», курс «4 ДаРа», ассоциативные карты «Радар ТАК», игры «Эгрегор» и «Денежный поток Олигарха»." />
+  <link rel="icon" type="image/png" href="logo-emblem.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F5F3EE',
+            charcoal: '#3B3D3C',
+            sand: '#E6DFD5',
+            sandLine: '#CFC6B9',
+            numberFade: '#F6F3EE',
+            slateCool: '#C8CCD1',
+            slateBlue: '#44515E',
+            ink: '#2E3336',
+            inkMuted: '#575C60',
+            ivoryText: '#F4F2EE',
+            goldAccent: '#C6994B',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-paper: #F5F3EE;
+      --bg-charcoal: #3B3D3C;
+      --bg-sand: #E6DFD5;
+      --bg-slate-cool: #C8CCD1;
+      --bg-slate-blue: #44515E;
+      --text-ink: #2E3336;
+      --text-ivory: #F4F2EE;
+    }
+
+    html {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+    }
+
+    /* Editorial rectangular outlined buttons matching reference */
+    .btn-editorial-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #3A3F42;
+      color: #2E3336;
+      background: transparent;
+      padding: 0.78rem 1.65rem;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-editorial-dark:hover {
+      background-color: #2E3336;
+      color: #F5F3EE;
+    }
+
+    .btn-editorial-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(244, 242, 238, 0.65);
+      color: #F4F2EE;
+      background: transparent;
+      padding: 0.78rem 1.75rem;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-editorial-light:hover {
+      background-color: #F4F2EE;
+      color: #3B3D3C;
+      border-color: #F4F2EE;
+    }
+
+    /* Slow ambient rotation for circular stamp seal */
+    @keyframes spinSlow {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .seal-spin {
+      animation: spinSlow 44s linear infinite;
+      transform-origin: center;
+    }
+
+    /* Portrait tone transition in About section */
+    .editorial-portrait-bw {
+      filter: grayscale(100%) contrast(1.06);
+      transition: filter 0.65s ease, transform 0.65s ease;
+    }
+
+    .editorial-portrait-bw:hover {
+      filter: grayscale(0%) contrast(1.02);
+    }
+
+    /* Warm editorial tone correction for Hero portrait */
+    .hero-portrait-tone {
+      filter: brightness(1.08) contrast(1.03) saturate(0.95);
+      transition: filter 0.5s ease;
+    }
+
+    /* Sharp outlined inputs matching Section 7 reference */
+    .editorial-input {
+      width: 100%;
+      background-color: transparent;
+      border: 1px solid rgba(244, 242, 238, 0.45);
+      border-radius: 0px;
+      padding: 0.72rem 0.9rem;
+      font-size: 0.875rem;
+      color: #F4F2EE;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .editorial-input::placeholder {
+      color: rgba(244, 242, 238, 0.35);
+    }
+
+    .editorial-input:focus {
+      outline: none;
+      border-color: #F4F2EE;
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Modal styling */
+    .modal-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      transform: translateY(14px);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.is-open .modal-panel {
+      transform: translateY(0);
+    }
+
+    /* Subtle scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-ink selection:bg-charcoal selection:text-paper">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-paper/95 backdrop-blur-sm border-b border-ink/10">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-14 h-20 sm:h-24 flex items-center justify-between gap-6">
+      <!-- Brand Logo Emblem + Editorial Wordmark -->
+      <a href="#" class="group flex items-center gap-3.5 focus:outline-none">
+        <img src="logo-emblem.png" alt="Логотип Александра Ра"
+          class="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105" />
+        <div class="flex flex-col">
+          <span class="font-editorial text-2xl sm:text-[31px] tracking-[0.03em] text-ink lowercase leading-none">
+            александр ра
+          </span>
+          <span class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.2em] text-inkMuted mt-1">
+            психолог • коуч • система «радар»
+          </span>
+        </div>
+      </a>
+
+      <!-- Minimal Navigation Links -->
+      <nav aria-label="Навигация по разделам"
+        class="hidden lg:flex items-center gap-8 text-[12px] tracking-[0.08em] text-inkMuted">
+        <a href="#formats" class="hover:text-ink transition-colors">Форматы</a>
+        <a href="#about" class="hover:text-ink transition-colors">Об авторе</a>
+        <a href="#requests" class="hover:text-ink transition-colors">Запросы</a>
+        <a href="#radar-system" class="hover:text-ink transition-colors">Система «РаДар»</a>
+        <a href="#products" class="hover:text-ink transition-colors">Продукты и курсы</a>
+      </nav>
+
+      <!-- Right Outlined CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <button type="button" data-scroll-contact="Индивидуальная консультация психолога / трабл-шутера"
+          class="btn-editorial-dark text-[10px] sm:text-[11px] px-4 sm:px-6 py-2.5 sm:py-3">
+          ЗАПИСАТЬСЯ НА ПРИЕМ
+        </button>
+
+        <button type="button" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNavMenu"
+          aria-label="Открыть меню"
+          class="lg:hidden p-2.5 border border-ink/30 text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer">
+          <svg id="menuIconOpen" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M3 12h18M3 17h18" />
+          </svg>
+          <svg id="menuIconClose" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.5"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavMenu" class="hidden lg:hidden bg-paper border-t border-ink/10 px-5 sm:px-10 py-5">
+      <div class="flex flex-col space-y-3 text-sm text-ink">
+        <a href="#formats" class="mobile-nav-link py-1.5 border-b border-ink/10">Форматы работы (01 / 02)</a>
+        <a href="#about" class="mobile-nav-link py-1.5 border-b border-ink/10">Познакомьтесь с Александром Ра</a>
+        <a href="#requests" class="mobile-nav-link py-1.5 border-b border-ink/10">С какими запросами я помогаю</a>
+        <a href="#radar-system" class="mobile-nav-link py-1.5 border-b border-ink/10">Что такое система «РаДар»?</a>
+        <a href="#products" class="mobile-nav-link py-1.5">Продукты, курсы и игры</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== SECTION 1: 50/50 SPLIT HERO ==================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 min-h-[600px] lg:min-h-[680px]">
+      <!-- Left 50%: Full-Bleed Portrait Photo in Armchair (image1.jpg) -->
+      <div class="relative min-h-[420px] sm:min-h-[520px] lg:min-h-full bg-[#24211F] overflow-hidden">
+        <img src="image1.jpg" alt="Александр Ра — психолог, коуч, бизнес-тренер и трабл-шутер"
+          class="hero-portrait-tone w-full h-full object-cover object-[center_20%]" />
+        <!-- Soft warm editorial vignette to harmonize with adjacent #3B3D3C block -->
+        <div aria-hidden="true"
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#24211F]/35 via-transparent to-[#F5F3EE]/10">
+        </div>
+      </div>
+
+      <!-- Right 50%: Deep Charcoal Block (#3B3D3C) -->
+      <div
+        class="relative bg-charcoal text-ivoryText flex items-center px-7 py-16 sm:px-14 lg:px-20 xl:px-24 overflow-hidden">
+        <div class="max-w-lg space-y-7 relative z-10">
+          <h1 class="font-editorial text-4xl sm:text-5xl xl:text-[52px] leading-[1.14] text-ivoryText">
+            Психологическая практика и система «РаДар» Александра Ра
+          </h1>
+
+          <p class="text-sm sm:text-[15px] leading-[1.82] text-ivoryText/85 font-light">
+            Александр — психолог, коуч, бизнес-тренер, специалист в области решения конфликтных ситуаций и трабл-шутер с
+            опытом работы более 15 лет в психологии и с 1996 года в предпринимательстве. Помогаю находить быстрые и
+            точные решения в сложных жизненных, личных и деловых задачах.
+          </p>
+
+          <div class="pt-2">
+            <button type="button" data-scroll-contact="Индивидуальная консультация психолога / трабл-шутера"
+              class="btn-editorial-light">
+              ЗАПИШИТЕСЬ НА ПРИЕМ
+            </button>
+          </div>
+        </div>
+
+        <!-- Circular Rotating Seal Stamp with Brand Hexagon Emblem in Bottom-Right Corner -->
+        <div aria-hidden="true"
+          class="pointer-events-none absolute -bottom-10 -right-10 sm:-bottom-8 sm:-right-8 w-44 h-44 sm:w-52 sm:h-52 opacity-80 flex items-center justify-center">
+          <svg viewBox="0 0 200 200" class="w-full h-full text-ivoryText">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="0.9"
+              stroke-opacity="0.55" />
+            <g class="seal-spin">
+              <defs>
+                <path id="heroSealPath" d="M 100, 100 m -74, 0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0" />
+              </defs>
+              <text fill="currentColor" font-size="9.5" letter-spacing="4.2" font-family="Manrope, sans-serif">
+                <textPath href="#heroSealPath" startOffset="0%">
+                  СИСТЕМА РАДАР • АЛЕКСАНДР РА •
+                </textPath>
+              </text>
+            </g>
+          </svg>
+          <img src="logo-emblem.png" alt="" class="w-16 h-16 sm:w-20 sm:h-20 object-contain absolute" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: SPLIT 01 | 02 WARM SAND COLUMNS ==================== -->
+    <section id="formats" class="bg-sand border-b border-sandLine">
+      <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2">
+        <!-- Column 01 -->
+        <div class="reveal px-7 py-16 sm:px-14 lg:px-20 lg:py-24 border-b lg:border-b-0 lg:border-r border-sandLine">
+          <div class="flex items-start gap-5 sm:gap-7 max-w-lg mx-auto lg:mx-0">
+            <span aria-hidden="true"
+              class="font-editorial text-6xl sm:text-[78px] leading-[0.82] text-numberFade select-none shrink-0">
+              01
+            </span>
+            <div class="space-y-5 pt-1">
+              <h2 class="font-editorial text-3xl sm:text-[34px] leading-[1.2] text-ink">
+                Индивидуальные консультации и трабл-шутинг
+              </h2>
+              <p class="text-sm sm:text-[15px] leading-[1.82] text-ink/80 font-light">
+                Персональная работа по вопросам самооценки, мотивации, целеполагания, профориентации и межличностных
+                отношений. Поиск быстрых, выверенных решений в сложных жизненных ситуациях и урегулирование острых
+                конфликтов в личной сфере и бизнесе. Консультации проводятся очно и онлайн.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 02 -->
+        <div class="reveal px-7 py-16 sm:px-14 lg:px-20 lg:py-24">
+          <div class="flex items-start gap-5 sm:gap-7 max-w-lg mx-auto lg:mx-0">
+            <span aria-hidden="true"
+              class="font-editorial text-6xl sm:text-[78px] leading-[0.82] text-numberFade select-none shrink-0">
+              02
+            </span>
+            <div class="space-y-5 pt-1">
+              <h2 class="font-editorial text-3xl sm:text-[34px] leading-[1.2] text-ink">
+                Групповые программы, игры и обучение
+              </h2>
+              <p class="text-sm sm:text-[15px] leading-[1.82] text-ink/80 font-light">
+                Авторский курс «4 ДаРа» по физиогномике, профайлингу, нетворкингу и системе «РАДАР», трансформационная
+                игра «Эгрегор» (108 шагов), финансово-экономический тренажер «Денежный поток Олигарха» и работа с
+                коучинговой колодой ассоциативных карт «Радар ТАК».
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: ABOUT ALEXANDER RA ==================== -->
+    <section id="about" class="bg-paper py-20 sm:py-28 lg:py-32">
+      <div class="max-w-[1220px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Left Editorial Text Column -->
+          <div class="lg:col-span-6 reveal space-y-6">
+            <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[42px] leading-[1.18] text-ink">
+              Познакомьтесь с Александром Ра — психологом, коучем и автором системы «РаДар»
+            </h2>
+
+            <p class="text-sm sm:text-[15px] leading-[1.85] text-ink/80 font-light">
+              «Самое лучшее образование я получил, когда сам начал обучать людей. Многие знают: чтобы кого-нибудь
+              чему-нибудь научить, надо самому знать это в совершенстве. Основная сфера моих компетенций — бизнес и
+              психология». Опыт практической работы в психологии составляет более 15 лет, а предпринимательской
+              деятельностью я занимаюсь с 1996 года.
+            </p>
+
+            <p class="text-sm sm:text-[15px] leading-[1.85] text-ink/80 font-light">
+              Сильные организаторские способности позволили создать целый ряд проектов в сфере шоу-бизнеса, здоровья,
+              предпринимательства, творчества и психологии. Я создал авторскую методику психотипирования личности, метод
+              психологической коррекции, трансформационные игры и колоду ассоциативных карт «Радар ТАК». Активно
+              участвую в общественной деятельности, занимаюсь благотворительностью, творчеством и путешествую.
+            </p>
+
+            <div class="pt-3">
+              <button type="button" data-scroll-contact="Индивидуальная консультация психолога / трабл-шутера"
+                class="btn-editorial-dark">
+                ЗАПИШИТЕСЬ НА ПРИЕМ
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Sharp Portrait with Overlapping Brand Emblem & Circular Seal -->
+          <div class="lg:col-span-6 reveal">
+            <div class="relative max-w-[440px] mx-auto lg:ml-auto lg:mr-6 pt-8 pr-6 sm:pr-10">
+              <!-- Overlapping Top-Right Circular Seal + Brand Logo Emblem -->
+              <div aria-hidden="true"
+                class="pointer-events-none absolute -top-3 right-0 sm:-top-4 sm:right-0 z-20 w-32 h-32 sm:w-36 sm:h-36 text-ink/75 flex items-center justify-center">
+                <svg viewBox="0 0 200 200" class="w-full h-full">
+                  <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="0.9"
+                    stroke-opacity="0.45" />
+                  <g class="seal-spin">
+                    <defs>
+                      <path id="aboutSealPath" d="M 100, 100 m -72, 0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0" />
+                    </defs>
+                    <text fill="currentColor" font-size="9.5" letter-spacing="4.0" font-family="Manrope, sans-serif">
+                      <textPath href="#aboutSealPath" startOffset="0%">
+                        СИСТЕМА РАДАР • АЛЕКСАНДР РА •
+                      </textPath>
+                    </text>
+                  </g>
+                </svg>
+                <img src="logo-emblem.png" alt="" class="w-12 h-12 sm:w-14 sm:h-14 object-contain absolute drop-shadow-xs" />
+              </div>
+
+              <!-- Sharp Rectangular Frame (image2.png — crossed arms portrait) -->
+              <div class="relative z-10 aspect-[3/4] w-full bg-[#DCD6CD] overflow-hidden">
+                <img src="image2.png" alt="Александр Ра — портрет"
+                  class="editorial-portrait-bw w-full h-full object-cover object-top" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: TWO-COLUMN UNDERLINED LIST (SLATE GREY) ==================== -->
+    <section id="requests" class="bg-slateCool py-20 sm:py-28">
+      <div class="max-w-[1140px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="reveal text-center max-w-3xl mx-auto mb-14 sm:mb-16">
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[42px] leading-[1.22] text-ink">
+            Я помогаю справиться со следующими задачами и запросами:
+          </h2>
+        </div>
+
+        <!-- 2-Column Grid of 12 Underlined Items -->
+        <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-x-14 lg:gap-x-20">
+          <!-- Left Column (6 items) -->
+          <div>
+            <button type="button" data-scroll-contact="Запрос: Самооценка и уверенность в себе"
+              class="w-full text-left py-4 border-b border-ink/25 text-sm sm:text-[15px] text-ink/90 hover:text-ink hover:pl-1.5 transition-all flex items-center justify-between gap-4 group cursor-pointer">
+              <span>Самооценка и уверенность в себе</span>
+              <span class="text-xs opacity-0 group-hover:opacity-70 transition-opacity">→</span>
+            </button>
+
+            <button type="button" data-scroll-contact="Запрос: Межличностные и семейные конфликты"
+              class="w-full text-left py-4 border-b border-ink/25 text-sm sm:text-[15px] text-ink/90 hover:text-ink hover:pl-1.5 transition-all flex items-center justify-between gap-4 group cursor-pointer">
+              <span>Межличностные и семейные конфликты</span>
+              <span class="text-xs opacity-0 group-hover:opacity-70 transition-opacity">→</span>
+            </button>
+
+            <button type="button" data-scroll-contact="Запрос: Поиск решений в сложных жизненных ситуациях"
+              class="w-full text-left py-4 border-b border-ink/25 text-sm sm:text-[15px] text-ink/90 hover:text-ink hover:pl-1.5 transition-all flex items-center justify-between gap-4 group cursor-pointer">
+              <span>Поиск решений в сложных жизненных ситуациях</span>
+              <span class="text-xs opacity-0 group-hover:opacity-70 transition-opacity">→</span>
+            </button>
+
+            <button type="button" data-scroll-contact="Запрос: Мотивация и целеполагание"
+              class="w-full text-left py-4 border-b border-ink/25 text-sm sm:text-[15px] text-ink/90 hover:text-ink hover:pl-1.5 transition-all flex items-center justify-between gap-4 group cursor-pointer">
+              <span>Мотивация и целеполагание</span>
+              <span class="text-xs opacity-0 group-hover:opacity-70 transition-opacity">→</span>
+            </button>
+
+            <button type="button" data-scroll-contact="Запрос: Профориентация и смена вектора развития"
+              class="w-full text-left py-4 border-b border-ink/25 text-sm sm:text-[15px] text-ink/90 hover:text-ink hover:pl-1.5 transition-all flex items-center justify-between gap-4 group cursor-pointer">
+              <span>Профориентация и смена вектора развития</span>
+              <span class="text-xs opacity-0 group-hover:opacity-70 transition-opacity">→</span>
+            </button>
+
+            <button type="button" data-scroll-contact="Запрос: Эмоциональное выгорание и внутренние блоки"
+              class="w-full text-left py-4 border-b border-ink/25 text-sm sm:text-[15px] text-ink/90 hover:text-ink hover:pl-1.5 transition-all flex items-center justify-between gap-4 group cursor-pointer">
+              <span>Эмоциональное выгорание и внутренние блоки</span>
+              <span class="text-xs opacity-0 group-hover:opacity-70 transition-opacity">→</span>
+            </button>
+          </div>
+
+          <!-- Right Column (6 items) -->
+          <div>
+            <button type="button" data-scroll-contact="Запрос: Переговоры, профайлинг и понимание людей"
+              class="w-full text-left py-4 border-b border-ink/25 text-sm sm:text-[15px] text-ink/90 hover:text-ink hover:pl-1.5 transition-all flex items-center justify-between gap-4 group cursor-pointer">
+              <span>Переговоры, профайлинг и понимание людей</span>
+              <span class="text-xs opacity-0 group-hover:opacity-70 transition-opacity">→</span>
+            </button>
+
+            <button type="button" data-scroll-contact="Запрос: Бизнес-траблшутинг и управленческие кризисы"
+              class="w-full text-left py-4 border-b border-ink/25 text-sm sm:text-[15px] text-ink/90 hover:text-ink hover:pl-1.5 transition-all flex items-center justify-between gap-4 group cursor-pointer">
+              <span>Бизнес-траблшутинг и управленческие кризисы</span>
+              <span class="text-xs opacity-0 group-hover:opacity-70 transition-opacity">→</span>
+            </button>
+
+            <button type="button" data-scroll-contact="Запрос: Финансовое мышление и поиск скрытых ресурсов"
+              class="w-full text-left py-4 border-b border-ink/25 text-sm sm:text-[15px] text-ink/90 hover:text-ink hover:pl-1.5 transition-all flex items-center justify-between gap-4 group cursor-pointer">
+              <span>Финансовое мышление и поиск скрытых ресурсов</span>
+              <span class="text-xs opacity-0 group-hover:opacity-70 transition-opacity">→</span>
+            </button>
+
+            <button type="button" data-scroll-contact="Запрос: Преодоление страхов и самосаботажа"
+              class="w-full text-left py-4 border-b border-ink/25 text-sm sm:text-[15px] text-ink/90 hover:text-ink hover:pl-1.5 transition-all flex items-center justify-between gap-4 group cursor-pointer">
+              <span>Преодоление страхов и самосаботажа</span>
+              <span class="text-xs opacity-0 group-hover:opacity-70 transition-opacity">→</span>
+            </button>
+
+            <button type="button" data-scroll-contact="Запрос: Личностный рост и раскрытие потенциала"
+              class="w-full text-left py-4 border-b border-ink/25 text-sm sm:text-[15px] text-ink/90 hover:text-ink hover:pl-1.5 transition-all flex items-center justify-between gap-4 group cursor-pointer">
+              <span>Личностный рост и раскрытие потенциала</span>
+              <span class="text-xs opacity-0 group-hover:opacity-70 transition-opacity">→</span>
+            </button>
+
+            <button type="button" data-scroll-contact="Запрос: Интуитивный анализ и работа с подсознанием"
+              class="w-full text-left py-4 border-b border-ink/25 text-sm sm:text-[15px] text-ink/90 hover:text-ink hover:pl-1.5 transition-all flex items-center justify-between gap-4 group cursor-pointer">
+              <span>Интуитивный анализ и работа с подсознанием</span>
+              <span class="text-xs opacity-0 group-hover:opacity-70 transition-opacity">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: 50/50 SPLIT SLATE-BLUE SECTION ("ЧТО ТАКОЕ СИСТЕМА РАДАР?") ==================== -->
+    <section id="radar-system" class="grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
+      <!-- Left ~38% (5 cols on 12-col grid): Atmospheric Sunlit Composition with Brand Emblem -->
+      <div
+        class="lg:col-span-5 relative min-h-[380px] lg:min-h-full bg-[#DCD5CA] overflow-hidden flex items-center justify-center p-8 sm:p-12">
+        <div aria-hidden="true" class="absolute inset-0"
+          style="background: linear-gradient(128deg, #EAE4DA 0%, #DFD7CA 48%, #CFC5B5 100%);"></div>
+        <div aria-hidden="true" class="absolute -top-16 -left-16 w-80 h-80 rounded-full bg-white/45 blur-2xl"></div>
+
+        <!-- Fine-Art Symbolic RaDar Card with Brand Logo -->
+        <div class="relative z-10 w-full max-w-[340px] bg-[#F6F3ED] border border-ink/15 p-7 sm:p-8 shadow-sm">
+          <div
+            class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-inkMuted border-b border-ink/15 pb-3 mb-6">
+            <span>АЛГОРИТМ</span>
+            <span>Р • А • Д • А • Р</span>
+          </div>
+
+          <div class="my-5 flex flex-col items-center justify-center">
+            <img src="logo-emblem.png" alt="Эмблема системы РаДар Александра Ра"
+              class="w-36 h-36 sm:w-40 sm:h-40 object-contain drop-shadow-sm" />
+          </div>
+
+          <div class="pt-4 border-t border-ink/15 text-center space-y-1">
+            <p class="font-editorial italic text-xl text-ink">
+              Распознавание • Анализ • Действие
+            </p>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-inkMuted">
+              Адаптация • Результат
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right ~62% (7 cols on 12-col grid): Muted Slate-Blue-Grey (#44515E) -->
+      <div
+        class="lg:col-span-7 bg-slateBlue text-ivoryText px-7 py-16 sm:px-14 lg:px-16 xl:px-20 lg:py-24 flex items-center">
+        <div class="w-full max-w-3xl space-y-8">
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[42px] leading-[1.18] text-ivoryText">
+            Что такое система «РаДар»?
+          </h2>
+
+          <!-- Two-column white body text matching reference image_fc02e7.jpg -->
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-10 text-sm leading-[1.82] text-ivoryText/88 font-light">
+            <div class="space-y-4">
+              <p>
+                «РАДАР» — это авторская пошаговая система принятия точных решений в общении, бизнесе и личной жизни. Она
+                объединяет практическую психологию, физиогномику, профайлинг и осознанный нетворкинг в единый понятный
+                алгоритм.
+              </p>
+              <p>
+                Система состоит из пяти последовательных фаз: <strong class="font-medium text-ivoryText">Р</strong>
+                (Распознавание психотипа), <strong class="font-medium text-ivoryText">А</strong> (Анализ мотивов и
+                речи), <strong class="font-medium text-ivoryText">Д</strong> (выбор стратегии Действия), <strong
+                  class="font-medium text-ivoryText">А</strong> (гибкая Адаптация) и <strong
+                  class="font-medium text-ivoryText">Р</strong> (достижение Результата).
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <p>
+                В индивидуальной и групповой работе этот подход дополняется авторским психотипированием, методами
+                психологической коррекции и ассоциативными картами «Радар ТАК», которые помогают мягко обойти логические
+                барьеры.
+              </p>
+              <p>
+                Моя задача — помочь вам увидеть скрытые причины происходящего, освободиться от внутренних ограничений и
+                выстроить ясный, рабочий маршрут к вашим целям.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button type="button" data-scroll-contact="Консультация по системе «РаДар»" class="btn-editorial-light">
+              ЗАПИШИТЕСЬ НА ПРИЕМ
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: PRODUCTS, COURSES & GAMES (OFF-WHITE WITH GIANT 'р') ==================== -->
+    <section id="products" class="relative bg-paper py-20 sm:py-28 lg:py-32 overflow-hidden">
+      <!-- Giant Faded Watermark Letter 'р' in Bottom-Left Corner -->
+      <div aria-hidden="true"
+        class="pointer-events-none select-none absolute -bottom-16 left-4 sm:left-10 font-editorial text-[260px] sm:text-[340px] leading-none text-ink/[0.045]">
+        р
+      </div>
+
+      <div class="max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-14 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Left Column: Sharp Rectangular Editorial Still-Life + Interactive Card of the Day -->
+          <div class="lg:col-span-5 reveal space-y-6">
+            <!-- Still-life composition of books & Radar TAK cards -->
+            <div
+              class="aspect-[4/4.6] w-full max-w-[420px] mx-auto lg:mx-0 bg-[#E4DDD2] border border-ink/10 p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+              <div aria-hidden="true" class="absolute inset-0"
+                style="background: radial-gradient(circle at 75% 22%, rgba(255,255,255,0.55) 0%, transparent 62%);">
+              </div>
+
+              <div
+                class="relative z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-inkMuted">
+                <span>КОЛОДА • КУРСЫ • ИГРЫ</span>
+                <span>РАДАР ТАК</span>
+              </div>
+
+              <!-- Minimalist Stacked Books & Metaphorical Cards Illustration with Brand Emblem -->
+              <div class="relative z-10 my-auto py-4 flex flex-col items-center">
+                <!-- Interactive Card Preview -->
+                <div
+                  class="w-44 h-60 bg-[#F7F4EE] border border-ink/25 shadow-sm p-5 flex flex-col items-center justify-between text-center mb-5 transition-transform duration-300 hover:-translate-y-1">
+                  <span class="text-[9px] uppercase tracking-[0.22em] text-inkMuted">РАДАР ТАК</span>
+                  <img src="logo-emblem.png" alt="Рубашка карты Радар ТАК" class="w-16 h-16 object-contain" />
+                  <span id="previewMetaphorLabel" class="font-editorial italic text-lg text-ink">
+                    Зеркало подсознания
+                  </span>
+                </div>
+
+                <!-- Books Stack Base -->
+                <div class="w-56 space-y-1">
+                  <div
+                    class="h-4 bg-[#F5F3EE] border border-ink/20 px-3 flex items-center justify-between text-[8px] uppercase tracking-widest text-inkMuted">
+                    <span>СИСТЕМА РАДАР</span>
+                    <span>А. РА</span>
+                  </div>
+                  <div
+                    class="h-5 bg-[#44515E] text-ivoryText px-3 flex items-center justify-between text-[8px] uppercase tracking-widest">
+                    <span>ЧЕТЫРЕ ДАРА</span>
+                    <span>КУРС</span>
+                  </div>
+                  <div
+                    class="h-5 bg-[#3B3D3C] text-ivoryText px-3 flex items-center justify-between text-[8px] uppercase tracking-widest">
+                    <span>ЭГРЕГОР • 108 ШАГОВ</span>
+                    <span>ИГРА</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Draw Card Trigger -->
+              <div class="relative z-10 pt-3 border-t border-ink/15 flex items-center justify-between gap-3">
+                <span class="text-xs text-inkMuted">Вытянуть карту дня без подготовки:</span>
+                <button type="button" id="drawCardTriggerBtn"
+                  class="text-[11px] uppercase tracking-[0.14em] font-medium text-ink underline underline-offset-4 hover:opacity-70 cursor-pointer shrink-0">
+                  Открыть образ
+                </button>
+              </div>
+            </div>
+
+            <!-- Revealed Card Box (hidden until clicked) -->
+            <div id="drawnCardBox"
+              class="hidden max-w-[420px] mx-auto lg:mx-0 bg-[#ECE6DC] border border-ink/20 p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] uppercase tracking-[0.18em] text-inkMuted">Утренний настрой • Радар ТАК</span>
+                <button type="button" id="drawAnotherCardBtn" class="text-xs underline text-ink cursor-pointer">
+                  Ещё карту ↻
+                </button>
+              </div>
+              <h3 id="drawnCardName" class="font-editorial text-2xl text-ink">Образ: «Мост»</h3>
+              <p id="drawnCardDesc" class="text-xs sm:text-sm leading-relaxed text-ink/85 font-light"></p>
+              <p id="drawnCardQ" class="font-editorial italic text-lg text-ink pt-1"></p>
+            </div>
+          </div>
+
+          <!-- Right Column: Underlined List of All 5 Products & Programs -->
+          <div class="lg:col-span-7 reveal space-y-8">
+            <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[42px] leading-[1.2] text-ink">
+              Продукты, курсы и форматы работы:
+            </h2>
+
+            <div class="divide-y divide-ink/20 border-b border-ink/20">
+              <!-- Product 1 -->
+              <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1 pr-2">
+                  <h3 class="font-editorial text-2xl sm:text-[26px] text-ink leading-snug">
+                    Коучинговые ассоциативные карты «Радар ТАК»
+                  </h3>
+                  <p class="text-xs sm:text-sm text-inkMuted font-light leading-relaxed">
+                    Инструмент для самоисследования, интуитивного анализа и глубинной работы с подсознанием — уже в
+                    продаже.
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <button type="button" data-open-product="radar-tak"
+                    class="text-[11px] uppercase tracking-[0.14em] text-ink underline underline-offset-4 hover:opacity-70 cursor-pointer">
+                    Подробнее
+                  </button>
+                  <button type="button" data-scroll-contact="Заказ колоды карт «Радар ТАК»"
+                    class="btn-editorial-dark py-2 px-4 text-[10px]">
+                    Заказать
+                  </button>
+                </div>
+              </div>
+
+              <!-- Product 2 -->
+              <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1 pr-2">
+                  <h3 class="font-editorial text-2xl sm:text-[26px] text-ink leading-snug">
+                    Авторский курс «4 ДаРа» (Четыре Дара)
+                  </h3>
+                  <p class="text-xs sm:text-sm text-inkMuted font-light leading-relaxed">
+                    Дар Лиц (физиогномика), Дар Видения (профайлинг), Дар Связей (нетворкинг) и метод «РАДАР» для
+                    бизнеса и жизни.
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <button type="button" data-open-product="four-gifts"
+                    class="text-[11px] uppercase tracking-[0.14em] text-ink underline underline-offset-4 hover:opacity-70 cursor-pointer">
+                    Подробнее
+                  </button>
+                  <button type="button" data-scroll-contact="Запись на курс «4 ДаРа»"
+                    class="btn-editorial-dark py-2 px-4 text-[10px]">
+                    Записаться
+                  </button>
+                </div>
+              </div>
+
+              <!-- Product 3 -->
+              <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1 pr-2">
+                  <h3 class="font-editorial text-2xl sm:text-[26px] text-ink leading-snug">
+                    Трансформационная игра «Эгрегор» (108 шагов)
+                  </h3>
+                  <p class="text-xs sm:text-sm text-inkMuted font-light leading-relaxed">
+                    Безопасное зеркало внутреннего мира через метафоры, превращающее хаотичные мысли в структурированную
+                    карту из 108 шагов.
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <button type="button" data-open-product="egregor"
+                    class="text-[11px] uppercase tracking-[0.14em] text-ink underline underline-offset-4 hover:opacity-70 cursor-pointer">
+                    Подробнее
+                  </button>
+                  <button type="button" data-scroll-contact="Запись на игру «Эгрегор» (108 шагов)"
+                    class="btn-editorial-dark py-2 px-4 text-[10px]">
+                    Участвовать
+                  </button>
+                </div>
+              </div>
+
+              <!-- Product 4 -->
+              <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1 pr-2">
+                  <h3 class="font-editorial text-2xl sm:text-[26px] text-ink leading-snug">
+                    Финансовый тренажер «Денежный поток Олигарха»
+                  </h3>
+                  <p class="text-xs sm:text-sm text-inkMuted font-light leading-relaxed">
+                    Экономический тренажер по мотивам Роберта Кийосаки: развитие EQ и IQ, поиск «спрятанных» денег и
+                    управление ресурсами.
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <button type="button" data-open-product="cashflow"
+                    class="text-[11px] uppercase tracking-[0.14em] text-ink underline underline-offset-4 hover:opacity-70 cursor-pointer">
+                    Подробнее
+                  </button>
+                  <button type="button" data-scroll-contact="Запись на тренажер «Денежный поток Олигарха»"
+                    class="btn-editorial-dark py-2 px-4 text-[10px]">
+                    Участвовать
+                  </button>
+                </div>
+              </div>
+
+              <!-- Product 5 -->
+              <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1 pr-2">
+                  <h3 class="font-editorial text-2xl sm:text-[26px] text-ink leading-snug">
+                    Консультация психолога и трабл-шутера
+                  </h3>
+                  <p class="text-xs sm:text-sm text-inkMuted font-light leading-relaxed">
+                    Индивидуальные и групповые сессии онлайн и очно: самооценка, конфликты, профориентация и быстрые
+                    решения сложных задач.
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <button type="button" data-open-product="consultation"
+                    class="text-[11px] uppercase tracking-[0.14em] text-ink underline underline-offset-4 hover:opacity-70 cursor-pointer">
+                    Подробнее
+                  </button>
+                  <button type="button" data-scroll-contact="Индивидуальная / групповая консультация психолога"
+                    class="btn-editorial-dark py-2 px-4 text-[10px]">
+                    Записаться
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 7: DARK CHARCOAL CONTACT & BOOKING SECTION ==================== -->
+    <section id="contact" class="relative bg-charcoal text-ivoryText py-20 sm:py-28 overflow-hidden">
+      <div class="max-w-[1220px] mx-auto px-6 sm:px-10 lg:px-14 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+          <!-- Left Column: Editorial Invitation & Direct Contacts -->
+          <div class="lg:col-span-5 reveal space-y-8">
+            <div class="flex items-center gap-4">
+              <img src="logo-emblem.png" alt="Логотип Александра Ра" class="w-14 h-14 object-contain shrink-0" />
+              <h2 class="font-editorial text-4xl sm:text-5xl leading-[1.15] text-ivoryText">
+                Связаться с Александром Ра
+              </h2>
+            </div>
+
+            <p class="text-sm sm:text-[15px] leading-[1.85] text-ivoryText/82 font-light">
+              Если вы готовы сделать шаг к ясности, внутренней устойчивости и точным решениям в жизни или бизнесе, я
+              буду рад поддержать вас. Чтобы записаться на консультацию, курс «4 ДаРа», трансформационную игру или
+              заказать карты «Радар ТАК», свяжитесь напрямую или заполните форму на этой странице.
+            </p>
+
+            <div class="pt-2 space-y-4">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-ivoryText/90 font-medium">
+                БРОНИРОВАНИЕ И КОНТАКТНЫЕ ДАННЫЕ
+              </p>
+
+              <div class="space-y-2 text-sm text-ivoryText/85 font-light">
+                <p>
+                  Telegram:
+                  <a href="https://t.me/radarsi" target="_blank" rel="noopener noreferrer"
+                    class="underline underline-offset-4 hover:text-white transition-colors">
+                    @radarsi
+                  </a>
+                </p>
+                <p>Формат работы: Индивидуальные и групповые консультации (онлайн и очно)</p>
+                <p>Направления: Психология, коучинг, бизнес-тренинги, трабл-шутинг</p>
+              </div>
+            </div>
+
+            <!-- Minimal Line Icons matching image_fc0363.png -->
+            <div class="pt-2 flex items-center gap-4 text-ivoryText/85">
+              <a href="https://t.me/radarsi" target="_blank" rel="noopener noreferrer" aria-label="Telegram @radarsi"
+                class="w-9 h-9 border border-ivoryText/35 flex items-center justify-center hover:border-ivoryText hover:bg-ivoryText hover:text-charcoal transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M21 5L2 12.5l7 1M21 5l-2.5 15L9 13.5M21 5L9 13.5m0 0V19l3.2-3.3" />
+                </svg>
+              </a>
+              <a href="#contactForm" aria-label="Перейти к форме записи"
+                class="w-9 h-9 border border-ivoryText/35 flex items-center justify-center hover:border-ivoryText hover:bg-ivoryText hover:text-charcoal transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3 7l9 6 9-6M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Sharp Rectangular Outlined Form Fields matching image_fc0363.png -->
+          <div class="lg:col-span-7 reveal">
+            <form id="contactForm" class="space-y-5" novalidate>
+              <!-- Name Group (Имя + Фамилия) -->
+              <div>
+                <span class="block text-sm text-ivoryText mb-2">Имя</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="firstName" class="block text-[11px] text-ivoryText/70 mb-1.5">
+                      Имя <span class="text-ivoryText/45">(обязательно)</span>
+                    </label>
+                    <input type="text" id="firstName" name="firstName" required class="editorial-input" />
+                  </div>
+                  <div>
+                    <label for="lastName" class="block text-[11px] text-ivoryText/70 mb-1.5">
+                      Фамилия
+                    </label>
+                    <input type="text" id="lastName" name="lastName" class="editorial-input" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Email or Telegram -->
+              <div>
+                <label for="contactField" class="block text-sm text-ivoryText mb-1.5">
+                  Электронная почта или Telegram <span class="text-[11px] text-ivoryText/45">(обязательно)</span>
+                </label>
+                <input type="text" id="contactField" name="contact" required
+                  placeholder="@username или name@example.com" class="editorial-input" />
+              </div>
+
+              <!-- Subject / Product -->
+              <div>
+                <label for="subjectField" class="block text-sm text-ivoryText mb-1.5">
+                  Тема или продукт <span class="text-[11px] text-ivoryText/45">(обязательно)</span>
+                </label>
+                <input type="text" id="subjectField" name="subject" required
+                  value="Индивидуальная консультация психолога / трабл-шутера" class="editorial-input" />
+              </div>
+
+              <!-- Message -->
+              <div>
+                <label for="messageField" class="block text-sm text-ivoryText mb-1.5">
+                  Сообщение <span class="text-[11px] text-ivoryText/45">(обязательно)</span>
+                </label>
+                <textarea id="messageField" name="message" rows="4" required
+                  placeholder="Опишите кратко ваш запрос, формат работы или количество экземпляров..."
+                  class="editorial-input resize-none"></textarea>
+              </div>
+
+              <!-- Error Message Box -->
+              <div id="formErrorBox" role="alert"
+                class="hidden border border-red-300/60 bg-red-950/40 px-4 py-3 text-xs text-red-100"></div>
+
+              <!-- Confirmation Box -->
+              <div id="formSuccessBox"
+                class="hidden border border-ivoryText/45 bg-white/5 p-5 space-y-2 text-sm text-ivoryText">
+                <p class="font-editorial text-2xl">Благодарим за обращение!</p>
+                <p id="formSuccessDetails" class="text-xs sm:text-sm text-ivoryText/80 font-light leading-relaxed"></p>
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="btn-editorial-light">
+                  ОТПРАВИТЬ ЗАПРОС
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Circular Rotating Seal SVG with Brand Hexagon Emblem in Bottom-Right Corner -->
+      <div aria-hidden="true"
+        class="pointer-events-none absolute -bottom-12 -right-12 sm:-bottom-10 sm:-right-10 w-44 h-44 sm:w-52 sm:h-52 opacity-75 flex items-center justify-center">
+        <svg viewBox="0 0 200 200" class="w-full h-full text-ivoryText">
+          <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" />
+          <g class="seal-spin">
+            <defs>
+              <path id="footerSealPath" d="M 100, 100 m -74, 0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0" />
+            </defs>
+            <text fill="currentColor" font-size="9.5" letter-spacing="4.2" font-family="Manrope, sans-serif">
+              <textPath href="#footerSealPath" startOffset="0%">
+                СИСТЕМА РАДАР • АЛЕКСАНДР РА •
+              </textPath>
+            </text>
+          </g>
+        </svg>
+        <img src="logo-emblem.png" alt="" class="w-16 h-16 sm:w-20 sm:h-20 object-contain absolute" />
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MINIMAL FOOTER ==================== -->
+  <footer class="bg-paper border-t border-ink/10 py-8 text-xs text-inkMuted">
+    <div
+      class="max-w-[1220px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="logo-emblem.png" alt="Логотип Александра Ра" class="w-7 h-7 object-contain" />
+        <span>© 2026 Александр Ра • Психология, коучинг, система «РаДар»</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="https://t.me/radarsi" target="_blank" rel="noopener noreferrer"
+          class="hover:text-ink transition-colors">
+          Telegram @radarsi
+        </a>
+        <a href="#" class="hover:text-ink transition-colors">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT DETAILS MODAL ==================== -->
+  <div id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle"
+    class="modal-overlay fixed inset-0 z-50 bg-charcoal/65 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6">
+    <div class="modal-panel w-full max-w-3xl bg-paper border border-ink/20 shadow-2xl flex flex-col max-h-[88vh]">
+      <!-- Modal Header -->
+      <div class="px-6 sm:px-8 py-5 bg-sand border-b border-sandLine flex items-start justify-between gap-4 shrink-0">
+        <div>
+          <span id="productModalSub" class="text-[10px] uppercase tracking-[0.18em] text-inkMuted block">
+            Программа / Инструмент
+          </span>
+          <h3 id="productModalTitle" class="font-editorial text-2xl sm:text-3xl text-ink mt-1">
+            Название программы
+          </h3>
+        </div>
+        <button type="button" id="closeProductModalBtn" aria-label="Закрыть окно"
+          class="w-9 h-9 border border-ink/25 flex items-center justify-center text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div id="productModalContent"
+        class="p-6 sm:p-8 overflow-y-auto space-y-5 text-sm leading-[1.82] text-ink/85 font-light"></div>
+
+      <!-- Modal Footer -->
+      <div
+        class="px-6 sm:px-8 py-4 bg-sand/75 border-t border-sandLine flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+        <a href="https://t.me/radarsi" target="_blank" rel="noopener noreferrer"
+          class="text-xs text-ink underline underline-offset-4 hover:opacity-70">
+          Написать напрямую в Telegram @radarsi ↗
+        </a>
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <button type="button" id="cancelProductModalBtn"
+            class="flex-1 sm:flex-initial px-5 py-2.5 border border-ink/25 text-[11px] uppercase tracking-[0.14em] text-ink hover:bg-ink/5 cursor-pointer">
+            Закрыть
+          </button>
+          <button type="button" id="modalBookActionBtn" class="flex-1 sm:flex-initial btn-editorial-dark py-2.5 px-6">
+            ЗАПИСАТЬСЯ / ЗАКАЗАТЬ
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Mobile Navigation Drawer
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNavMenu = document.getElementById('mobileNavMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      if (mobileMenuBtn && mobileNavMenu) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+          mobileNavMenu.classList.toggle('hidden', isExpanded);
+          if (menuIconOpen && menuIconClose) {
+            menuIconOpen.classList.toggle('hidden', !isExpanded);
+            menuIconClose.classList.toggle('hidden', isExpanded);
+          }
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileNavMenu.classList.add('hidden');
+            if (menuIconOpen && menuIconClose) {
+              menuIconOpen.classList.remove('hidden');
+              menuIconClose.classList.add('hidden');
+            }
+          });
+        });
+      }
+
+      // 2. Subtle Scroll Reveal
+      const revealNodes = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        revealNodes.forEach(function (node) {
+          observer.observe(node);
+        });
+      } else {
+        revealNodes.forEach(function (node) {
+          node.classList.add('is-visible');
+        });
+      }
+
+      // 3. Smooth Scroll to Contact Section with Pre-filled Subject
+      const contactSection = document.getElementById('contact');
+      const subjectField = document.getElementById('subjectField');
+      const firstNameField = document.getElementById('firstName');
+
+      function goToContactWithSubject(subjectText) {
+        if (subjectField && subjectText) {
+          subjectField.value = subjectText;
+        }
+        if (contactSection) {
+          contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(function () {
+            if (firstNameField) firstNameField.focus({ preventScroll: true });
+          }, 550);
+        }
+      }
+
+      document.querySelectorAll('[data-scroll-contact]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const subject = btn.getAttribute('data-scroll-contact');
+          goToContactWithSubject(subject);
+        });
+      });
+
+      // 4. Interactive "Card of the Day" (Radar TAK)
+      const radarTakDeck = [
+        {
+          name: 'Образ: «Мост»',
+          desc: 'Сегодня важно наладить связи или перейти на новый уровень в деле, которое уже созрело.',
+          q: '«Какой берег я готов оставить позади, и с кем мне важно навести мост прямо сейчас?»',
+        },
+        {
+          name: 'Образ: «Ключ»',
+          desc: 'Нужно найти правильный, точный подход без лишнего давления — решение уже существует.',
+          q: '«Какой нестандартный ключ откроет эту задачу мягко и точно?»',
+        },
+        {
+          name: 'Образ: «Лампа»',
+          desc: 'Важно осветить ситуацию, внести ясность и посмотреть на происходящее под другим углом.',
+          q: '«Что станет очевидным, если взглянуть на этот вопрос спокойно и при дневном свете?»',
+        },
+        {
+          name: 'Образ: «Лестница»',
+          desc: 'Действуйте поэтапно: спокойные последовательные шаги принесут надёжный результат.',
+          q: '«Какой самый простой первый шаг я могу сделать уже сегодня?»',
+        },
+        {
+          name: 'Образ: «Зеркало»',
+          desc: 'Внешние события и люди сейчас бережно отражают ваше внутреннее состояние и ценности.',
+          q: '«Что эта ситуация подсказывает мне о самом себе?»',
+        },
+      ];
+
+      const drawCardTriggerBtn = document.getElementById('drawCardTriggerBtn');
+      const drawAnotherCardBtn = document.getElementById('drawAnotherCardBtn');
+      const drawnCardBox = document.getElementById('drawnCardBox');
+      const drawnCardName = document.getElementById('drawnCardName');
+      const drawnCardDesc = document.getElementById('drawnCardDesc');
+      const drawnCardQ = document.getElementById('drawnCardQ');
+      const previewMetaphorLabel = document.getElementById('previewMetaphorLabel');
+      let lastCardIdx = -1;
+
+      function pickCardMetaphor() {
+        let idx = Math.floor(Math.random() * radarTakDeck.length);
+        if (idx === lastCardIdx) idx = (idx + 1) % radarTakDeck.length;
+        lastCardIdx = idx;
+        const item = radarTakDeck[idx];
+
+        if (drawnCardName) drawnCardName.textContent = item.name;
+        if (drawnCardDesc) drawnCardDesc.textContent = item.desc;
+        if (drawnCardQ) drawnCardQ.textContent = item.q;
+        if (previewMetaphorLabel) previewMetaphorLabel.textContent = item.name.replace('Образ: ', '');
+        if (drawnCardBox) drawnCardBox.classList.remove('hidden');
+      }
+
+      if (drawCardTriggerBtn) drawCardTriggerBtn.addEventListener('click', pickCardMetaphor);
+      if (drawAnotherCardBtn) drawAnotherCardBtn.addEventListener('click', pickCardMetaphor);
+
+      // 5. Product Details Modal
+      const productCatalog = {
+        'radar-tak': {
+          sub: 'Коучинговые трансформационные карты • В продаже',
+          title: 'Ассоциативные карты «Радар ТАК»',
+          subject: 'Заказ колоды карт «Радар ТАК»',
+          body: `
+            <p class="text-ink font-normal">
+              Коучинговые трансформационные ассоциативные карты «Радар ТАК» — мощный инструмент для самоисследования, интуитивного анализа и глубинной работы с подсознанием. Отличный мост между коучингом и тонким чувственным восприятием.
+            </p>
+            <div class="bg-sand/65 border border-sandLine p-5 space-y-2.5">
+              <h4 class="font-editorial text-2xl text-ink">Как можно использовать «Радар ТАК»:</h4>
+              <p><strong class="font-medium text-ink">1. Развитие интуиции:</strong> практика «Слепое чтение» (вытягивание карты вслепую и описание ощущений) и медитация-визуализация.</p>
+              <p><strong class="font-medium text-ink">2. Работа с энергетикой:</strong> диагностика текущего состояния (блоки, избыток или нехватка ресурса) и парное чтение друг друга.</p>
+              <p><strong class="font-medium text-ink">3. Прогностические техники:</strong> расклад из 3 карт («Что мне нужно знать сейчас?», «Что меня блокирует?», «Какой ресурс доступен?») и работа с временными линиями.</p>
+              <p><strong class="font-medium text-ink">4. Контакт с подсознанием:</strong> диалог с внутренним «Я» и психометрия ситуации.</p>
+              <p><strong class="font-medium text-ink">5. Коучинговая трансформация:</strong> игра «Тень и свет» и «Метаморфозы энергии» (от запроса к пути трансформации).</p>
+            </div>
+            <div class="border border-ink/15 p-5 space-y-2">
+              <h4 class="font-editorial text-2xl text-ink">5 простых способов без подготовки:</h4>
+              <p>• <strong>«Утренний настрой на день» (5 минут):</strong> 1 карта наугад — какое качество или действие она подсказывает (например, «Мост» — наладить связи).</p>
+              <p>• <strong>«Поиск ответа на сложный вопрос»:</strong> 1–3 карты через первые ассоциации без логики («Ключ» + «Шторм» + «Часы»).</p>
+              <p>• <strong>«Работа с целями и страхами» (10–15 минут):</strong> 2 карты — «Чего я боюсь?» («Пропасть») и «Как действовать?» («Лестница»).</p>
+              <p>• <strong>«Эмоциональная разгрузка»:</strong> в стрессе вытянуть 1 карту с вопросом «Что мне сейчас нужно осознать?» («Лампа»).</p>
+              <p>• <strong>«Игра на развитие креативности»:</strong> 3 случайные карты («Книга» + «Ветер» + «Зеркало») для поиска новой бизнес-идеи.</p>
+            </div>
+          `,
+        },
+        'four-gifts': {
+          sub: 'Авторский курс • Количество мест в группе ограничено',
+          title: 'Курс «4 ДаРа» (Четыре Дара)',
+          subject: 'Запись на курс «4 ДаРа»',
+          body: `
+            <p class="text-ink font-normal">
+              «Четыре Дара» — практическое руководство по расшифровке кода человеческого поведения на стыке психологии, физиогномики, профайлинга и нетворкинга. Вы научитесь с первого взгляда понимать, что движет человеком и как выстроить с ним взаимовыгодные отношения.
+            </p>
+            <div class="space-y-3">
+              <div class="bg-sand/65 border border-sandLine p-4">
+                <h4 class="font-editorial text-xl text-ink">1. Дар Лиц (Физиогномика)</h4>
+                <p>Расшифровка ключевых зон лица (лоб, брови, нос, губы, подбородок), быстрое определение психотипа (аналитик, практик, коммуникатор) и считывание микро-выражений ещё до начала переговоров.</p>
+              </div>
+              <div class="bg-sand/65 border border-sandLine p-4">
+                <h4 class="font-editorial text-xl text-ink">2. Дар Видения (Профайлинг)</h4>
+                <p>Верификация лжи по речи и жестам, определение истинных ценностей и мотивов (безопасность, признание, деньги, самореализация) и прогнозирование поведения в стрессе и конфликте.</p>
+              </div>
+              <div class="bg-sand/65 border border-sandLine p-4">
+                <h4 class="font-editorial text-xl text-ink">3. Дар Связей (Нетворкинг)</h4>
+                <p>Целеполагание в окружении, искусство «правильного» первого впечатления, превращение 5-минутной беседы в долгосрочное партнёрство и поддержание тёплых связей.</p>
+              </div>
+              <div class="bg-sand/65 border border-sandLine p-4">
+                <h4 class="font-editorial text-xl text-ink">4. Ра Дар — Авторский метод «РАДАР»</h4>
+                <p>Пошаговый алгоритм из 5 фаз: <strong>Р</strong> (Распознавание) → <strong>А</strong> (Анализ) → <strong>Д</strong> (Действие) → <strong>А</strong> (Адаптация) → <strong>Р</strong> (Результат).</p>
+              </div>
+            </div>
+            <p>
+              <strong>Кому необходим курс:</strong> предпринимателям и руководителям, специалистам по продажам, HR-менеджерам, коучам и всем, кто хочет укрепить личные отношения и защититься от манипуляций.
+            </p>
+          `,
+        },
+        egregor: {
+          sub: 'Трансформационная игра • 108 шагов',
+          title: 'Игра «Эгрегор»',
+          subject: 'Запись на игру «Эгрегор» (108 шагов)',
+          body: `
+            <p class="text-ink font-normal">
+              Игра «Эгрегор» — это безопасное зеркало, которое отражает внутренний мир через метафоры, а не прямые вопросы, мягко обходя психологические барьеры и защиты.
+            </p>
+            <div class="bg-sand/65 border border-sandLine p-5 space-y-2.5">
+              <p>• Превращает хаотичные мысли и переживания в зримую, структурированную карту из <strong>108 шагов</strong>.</p>
+              <p>• Позволяет увидеть взаимосвязи проблем и внутренних ресурсов со стороны.</p>
+              <p>• Через взаимодействие с картами-образами открывает доступ к подсознательным паттернам, позволяя безопасно экспериментировать в игровом пространстве.</p>
+              <p>• Переводит инсайты в конкретный план осознанных изменений в реальности.</p>
+            </div>
+          `,
+        },
+        cashflow: {
+          sub: 'Финансово-экономический тренажер • EQ и IQ',
+          title: '«Денежный поток Олигарха»',
+          subject: 'Запись на тренажер «Денежный поток Олигарха»',
+          body: `
+            <p class="text-ink font-normal">
+              Мощный финансово-экономический тренажер, созданный по мотивам бестселлера Роберта Кийосаки. Ваш личный проводник в мир больших денег и стратегического мышления.
+            </p>
+            <div class="bg-sand/65 border border-sandLine p-5 space-y-2.5">
+              <p>• <strong>Основано на методике Кийосаки:</strong> классика финансового образования в адаптированном практическом формате.</p>
+              <p>• <strong>Развитие EQ и IQ:</strong> тренирует экономическое мышление, управление денежными потоками и финансовую грамотность.</p>
+              <p>• <strong>Поиск ресурсов:</strong> «прочищает» финансовое сознание, помогает выявить скрытые активы и найти «спрятанные» деньги, блокирующие выход на новый уровень.</p>
+              <p>• <strong>Для кого:</strong> для предпринимателей, инвесторов и всех, кто хочет выбраться из «крысиных бегов» и стать Олигархом своего времени и ресурсов.</p>
+            </div>
+          `,
+        },
+        consultation: {
+          sub: 'Индивидуальные и групповые сессии • Опыт 15+ лет',
+          title: 'Консультация психолога и трабл-шутера',
+          subject: 'Индивидуальная / групповая консультация психолога',
+          body: `
+            <p class="text-ink font-normal">
+              Персональная или групповая консультация с Александром Ра — психологом, коучем, бизнес-тренером и специалистом в области решения конфликтных ситуаций (опыт работы в психологии более 15 лет, в предпринимательстве с 1996 г.).
+            </p>
+            <div class="bg-sand/65 border border-sandLine p-5 space-y-2">
+              <p>• Вопросы самооценки, мотивации и целеполагания.</p>
+              <p>• Профориентация и поиск своего дела.</p>
+              <p>• Решение конфликтных ситуаций и межличностных вопросов.</p>
+              <p>• Трабл-шутинг: поиск быстрых и точных решений в сложных жизненных и бизнес-задачах.</p>
+            </div>
+          `,
+        },
+      };
+
+      const productModal = document.getElementById('productModal');
+      const productModalSub = document.getElementById('productModalSub');
+      const productModalTitle = document.getElementById('productModalTitle');
+      const productModalContent = document.getElementById('productModalContent');
+      const modalBookActionBtn = document.getElementById('modalBookActionBtn');
+      let currentModalSubject = 'Индивидуальная консультация психолога / трабл-шутера';
+
+      function openProductModal(key) {
+        const data = productCatalog[key];
+        if (!data || !productModal) return;
+
+        currentModalSubject = data.subject;
+        if (productModalSub) productModalSub.textContent = data.sub;
+        if (productModalTitle) productModalTitle.textContent = data.title;
+        if (productModalContent) productModalContent.innerHTML = data.body;
+
+        productModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeProductModal() {
+        if (!productModal) return;
+        productModal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-product]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openProductModal(btn.getAttribute('data-open-product'));
+        });
+      });
+
+      ['closeProductModalBtn', 'cancelProductModalBtn'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', closeProductModal);
+      });
+
+      if (productModal) {
+        productModal.addEventListener('click', function (e) {
+          if (e.target === productModal) closeProductModal();
+        });
+      }
+
+      if (modalBookActionBtn) {
+        modalBookActionBtn.addEventListener('click', function () {
+          closeProductModal();
+          goToContactWithSubject(currentModalSubject);
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeProductModal();
+      });
+
+      // 6. Contact Form Submission & Validation
+      const contactForm = document.getElementById('contactForm');
+      const formErrorBox = document.getElementById('formErrorBox');
+      const formSuccessBox = document.getElementById('formSuccessBox');
+      const formSuccessDetails = document.getElementById('formSuccessDetails');
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (formErrorBox) formErrorBox.classList.add('hidden');
+          if (formSuccessBox) formSuccessBox.classList.add('hidden');
+
+          try {
+            const first = (document.getElementById('firstName')?.value || '').trim();
+            const last = (document.getElementById('lastName')?.value || '').trim();
+            const contact = (document.getElementById('contactField')?.value || '').trim();
+            const subject = (document.getElementById('subjectField')?.value || '').trim();
+            const message = (document.getElementById('messageField')?.value || '').trim();
+
+            if (!first || !contact || !subject || !message) {
+              if (formErrorBox) {
+                formErrorBox.textContent = 'Пожалуйста, заполните все обязательные поля: Имя, Контакт, Тема и Сообщение.';
+                formErrorBox.classList.remove('hidden');
+              }
+              return;
+            }
+
+            const fullName = last ? `${first} ${last}` : first;
+            if (formSuccessDetails) {
+              formSuccessDetails.textContent = `${fullName}, ваш запрос по теме «${subject}» принят. Мы свяжемся с вами по контакту ${contact} в ближайшее время. Для мгновенной связи вы также можете написать в Telegram @radarsi.`;
+            }
+            if (formSuccessBox) formSuccessBox.classList.remove('hidden');
+            contactForm.reset();
+            if (subjectField) subjectField.value = subject;
+          } catch (err) {
+            if (formErrorBox) {
+              formErrorBox.textContent = 'Произошла ошибка при отправке. Пожалуйста, напишите напрямую в Telegram @radarsi.';
+              formErrorBox.classList.remove('hidden');
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>
